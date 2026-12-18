@@ -40,18 +40,14 @@ func main() {
 	var n, thCari, idx int
 	var tua, muda penduduk
 
-	// Baris pertama: jumlah data penduduk (N)
 	fmt.Scan(&n)
 
-	// N baris berikutnya: nama, tahun lahir, dan kota
 	for i := 0; i < n; i++ {
 		fmt.Scan(&data[i].nama, &data[i].tahun, &data[i].kota)
 	}
 
-	// Baris terakhir: tahun lahir yang dicari
 	fmt.Scan(&thCari)
 
-	// Pencarian berdasarkan tahun lahir
 	cariTahun(data, n, thCari, &idx)
 	if idx != -1 {
 		fmt.Printf("Indeks %d: %s %d %s\n", idx, data[idx].nama, data[idx].tahun, data[idx].kota)
@@ -59,7 +55,6 @@ func main() {
 		fmt.Println("Data tidak ditemukan")
 	}
 
-	// Mencari penduduk tertua dan termuda
 	tertuaTermuda(data, n, &tua, &muda)
 	fmt.Printf("Tertua: %s (%d)\n", tua.nama, tua.tahun)
 	fmt.Printf("Termuda: %s (%d)\n", muda.nama, muda.tahun)

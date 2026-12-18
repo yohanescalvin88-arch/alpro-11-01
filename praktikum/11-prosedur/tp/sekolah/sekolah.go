@@ -11,7 +11,7 @@ func cariMurid(T tabMurid, n int, nama string, posisi *int, ketemu *bool) {
 	for i := 0; i < n; i++ {
 		if T[i] == nama {
 			*ketemu = true
-			*posisi = i + 1 // urutan absen dimulai dari 1
+			*posisi = i + 1 
 			return
 		}
 	}
@@ -32,18 +32,14 @@ func main() {
 	var ketemu bool
 	var namaCari string
 
-	// Membaca jumlah murid (N)
 	fmt.Scan(&n)
 
-	// Membaca N buah nama murid
 	for i := 0; i < n; i++ {
 		fmt.Scan(&data[i])
 	}
 
-	// Membaca nama murid yang ingin dicari
 	fmt.Scan(&namaCari)
 
-	// Mencari murid
 	cariMurid(data, n, namaCari, &posisi, &ketemu)
 	if ketemu {
 		fmt.Printf("Murid terdaftar dan berada di urutan absen ke-%d\n", posisi)
@@ -51,7 +47,6 @@ func main() {
 		fmt.Println("Murid tidak terdaftar")
 	}
 
-	// Menghitung jumlah murid dengan huruf awal yang sama
 	hurufAwal := namaCari[0]
 	hitungHuruf(data, n, hurufAwal, &jumlah)
 	fmt.Printf("Jumlah murid dengan huruf awal %c: %d\n", hurufAwal, jumlah)
