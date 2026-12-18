@@ -7,7 +7,7 @@ func main() {
 	fmt.Scan(&L, &R)
 
 	if 0 <= L && L <= R {
-		total :=
+		fmt.Println("valid")
 	} else {
 		fmt.Println("tidak valid")
 	}
